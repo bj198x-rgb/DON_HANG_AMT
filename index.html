@@ -2423,10 +2423,11 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxBEFxmyiwDQ2cLcCy_WMvimR
     }
     return sum - num(q.price);
   }
+  const SHOW_DEAL_SUG = false;
   function renderSug(row) {
     const bx = row.querySelector('.it-sug');
     if (!bx) return;
-    const p = S.meta.products[row.querySelector('.it-p').value], list = p ? relatedDeals(p) : [];
+    const p = S.meta.products[row.querySelector('.it-p').value], list = (SHOW_DEAL_SUG && p) ? relatedDeals(p) : [];
     if (!list.length) { hideSug(row); return; }
     bx.innerHTML = '<div class="sug-h">💡 ' + (p.combo ? 'Deal / combo liên quan' : 'Đang có deal / combo chứa sản phẩm này') + '</div>' + list.map(d => {
       const sv = dealSaving(d.q);
