@@ -4847,27 +4847,27 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxBEFxmyiwDQ2cLcCy_WMvimR
       '- Doanh thu: ' + fk(d.revenue) + 'K\n' +
       '- Hoa hồng: ' + fk(d.commission) + 'K' + (d.bonus ? ' + thưởng doanh số ' + fk(d.bonus) + 'K' : '') + '\n' +
       '- Số tiền còn được lĩnh: ' + fk(d.net) + 'K\n' +
-      'Chi tiết (PDF): ' + d.pdfUrl;
+      'Xem bảng kê (ảnh): ' + d.pdfUrl;
   }
   function renderShare() {
     const d = S.stm, phone = d.ctv.zalo;
     if (!isAdmin()) {
       $('shareBox').innerHTML = d.pdfUrl
-        ? `<div class="row"><a class="btn" href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">📄 Xem bảng kê PDF</a>${d.pdfDownloadUrl ? `<a class="btn ghost" href="${esc(d.pdfDownloadUrl)}" target="_blank" rel="noopener">⬇️ Tải PDF về máy</a>` : ''}</div>`
+        ? `<div class="row"><a class="btn" href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">🖼️ Xem ảnh bảng kê</a>${d.pdfDownloadUrl ? `<a class="btn ghost" href="${esc(d.pdfDownloadUrl)}" target="_blank" rel="noopener">⬇️ Tải ảnh về máy</a>` : ''}</div>`
         : '<p class="hint" style="margin:0">Số liệu <b>tạm tính</b> theo các đơn hiện có. Bảng kê chính thức sẽ có sau khi Admin chốt cuối tháng.</p>';
       return;
     }
     let html = `<div class="row"><button type="button" class="btn" id="btnSaveStm">💾 ${d.pdfUrl ? 'Lưu lại & tạo PDF mới' : 'Lưu chốt & tạo PDF'}</button>`;
     if (d.pdfUrl) {
-      html += `<a class="btn ghost" href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">📄 Xem PDF</a>` +
-        (d.pdfDownloadUrl ? `<a class="btn ghost" href="${esc(d.pdfDownloadUrl)}" target="_blank" rel="noopener">⬇️ Tải PDF</a>` : '') + '</div><div class="row">';
+      html += `<a class="btn ghost" href="${esc(d.pdfUrl)}" target="_blank" rel="noopener">🖼️ Xem ảnh</a>` +
+        (d.pdfDownloadUrl ? `<a class="btn ghost" href="${esc(d.pdfDownloadUrl)}" target="_blank" rel="noopener">⬇️ Tải ảnh</a>` : '') + '</div><div class="row">';
       html += `<button type="button" class="btn ghost" id="btnCopyMsg">📋 Chép tin nhắn</button>`;
       html += phone
         ? `<a class="btn zalo" id="btnZalo" href="${esc(S.meta.zaloBase + phone)}" target="_blank" rel="noopener">💬 Gửi Zalo ${esc(phone)}</a>`
         : '<span class="warn" style="flex:1 1 100%">Chưa có SĐT Zalo của CTV này. Điền vào cột "SĐT Zalo" trong sheet DM_CTV.</span>';
     }
     html += '</div>';
-    if (d.pdfUrl) html += '<p class="hint" style="margin:0">Bấm Gửi Zalo: app tự chép tin nhắn kèm link PDF và mở khung chat Zalo của CTV, bạn chỉ cần dán và gửi.</p>';
+    if (d.pdfUrl) html += '<p class="hint" style="margin:0">Bấm Gửi Zalo: app tự chép tin nhắn kèm link ảnh và mở khung chat Zalo của CTV, bạn chỉ cần dán và gửi.</p>';
     $('shareBox').innerHTML = html;
     $('btnSaveStm').addEventListener('click', saveSettle);
     if ($('btnCopyMsg')) $('btnCopyMsg').addEventListener('click', () => toast(copyText(zaloMessage()) ? 'Đã chép tin nhắn.' : 'Không chép tự động được.', false));
